@@ -15,6 +15,10 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      - name: Configure Git for SHA-256
+        run: |
+          git config --global init.defaultObjectFormat sha256
+
       # Check out the branch ref rather than the trigger SHA: a push-triggered
       # run can start before the merge commit is fetchable by SHA, which makes
       # the SHA-based checkout fail with "couldn't find remote ref".

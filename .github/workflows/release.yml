@@ -15,7 +15,12 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      # Check out the branch ref rather than the trigger SHA: a push-triggered
+      # run can start before the merge commit is fetchable by SHA, which makes
+      # the SHA-based checkout fail with "couldn't find remote ref".
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Bump version, tag and release
         run: |

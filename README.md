@@ -20,7 +20,7 @@ Fix with AI sends HTML tag and class names, not page text. AI can change meaning
 Settings are saved in your browser (and Chrome sync for display settings). Your Groq key stays in local extension storage.
 
 ## For website owners
-To build the same tools into your site, use [ferris.js](https://github.com/StuffzEZ/ferris.js).
+To build the same tools into your site, use [ferris.js](https://github.com/Ferrisa11y/ferris.js).
 
 ## Developing
 `ferris.js` here is a copy from the ferris.js repository. Make changes there, then copy the file across.

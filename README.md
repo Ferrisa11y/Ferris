@@ -23,7 +23,7 @@ Settings are saved in your browser (and Chrome sync for display settings). Your 
 To build the same tools into your site, use [ferris.js](https://github.com/Ferrisa11y/ferris.js).
 
 ## Developing
-`ferris.js` here is a copy from the [ferris.js](https://github.com/Ferrisa11y/ferris.js) repository. Make changes there; the [Sync ferris.js](https://github.com/Ferrisa11y/Ferris/actions/workflows/sync-ferris-js.yml) workflow checks the published copy at https://ferrisa11y.github.io/ferris.js/ferris.js every hour and commits it when it changes (it can also be run on demand). Chrome extensions can't load content scripts from remote URLs, so the local `ferris.js` file is synced via automation rather than fetched dynamically by the extension at runtime.
+`ferris.js` is loaded dynamically from the [published site](https://ferrisa11y.github.io/ferris.js/ferris.js) by `loader.js` at runtime. Make changes in the [ferris.js](https://github.com/Ferrisa11y/ferris.js) repository; updates there are immediately available to users via the loader.
 
 ## Licence
 Code: GNU GPLv3 (`LICENSE`). Fonts: see `licences/`.

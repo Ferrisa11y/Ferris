@@ -1,7 +1,7 @@
 {
  "manifest_version": 3,
  "name": "Ferris",
- "version": "0.3.3",
+ "version": "1.0.0",
  "description": "Accessibility tools and private AI text shortening.",
  "permissions": [
   "storage",
@@ -9,7 +9,8 @@
  ],
  "host_permissions": [
   "http://localhost:11434/*",
-  "https://api.groq.com/*"
+  "https://api.groq.com/*",
+  "https://ferrisa11y.github.io/*"
  ],
  "background": {
   "service_worker": "bg.js"
@@ -18,11 +19,11 @@
  "content_scripts": [
   {
    "matches": [
-    "http://*/*",
-    "https://*/*"
+   "http://*/*",
+   "https://*/*"
    ],
    "js": [
-    "ferris.js"
+    "loader.js"
    ]
   }
  ],

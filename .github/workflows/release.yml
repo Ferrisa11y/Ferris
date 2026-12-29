@@ -48,6 +48,6 @@ jobs:
           git push origin "$NEW"
           # Publish the release
           printf 'To install, download the source code below and load as an unpacked chrome extension.\n\n**Full Changelog**: [https://github.com/Ferrisa11y/Ferris/commits/](https://github.com/Ferrisa11y/Ferris/commits/%s)\n' "$NEW" > notes.md
-          gh release create "$NEW" --title "$NEW" --notes-file notes.md --target main --verify
+          gh release create "$NEW" --title "$NEW" --notes-file notes.md --target main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

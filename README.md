@@ -23,9 +23,7 @@ Settings are saved in your browser (and Chrome sync for display settings). Your 
 To build the same tools into your site, use [ferris.js](https://github.com/Ferrisa11y/ferris.js).
 
 ## Developing
-`ferris.js` here is a copy from the [ferris.js](https://github.com/Ferrisa11y/ferris.js) repository. Make changes there; the [Sync ferris.js](https://github.com/Ferrisa11y/Ferris/actions/workflows/sync-ferris-js.yml) workflow checks the published copy at https://ferrisa11y.github.io/ferris.js/ferris.js every hour and commits it when it changes (it can also be run on demand). Chrome extensions can't load content scripts from remote URLs, so the file must be committed rather than fetched at runtime.
-
-Every commit to `main` is automatically released by the [Release](https://github.com/Ferrisa11y/Ferris/actions/workflows/release.yml) workflow: it bumps only the patch digit of the version in `manifest.json`, commits and tags that bump with the new version, and publishes a GitHub release. Don't hand-edit `manifest.json` version numbers in commits - the workflow takes care of it.
+`ferris.js` here is a copy from the [ferris.js](https://github.com/Ferrisa11y/ferris.js) repository. Make changes there; the [Sync ferris.js](https://github.com/Ferrisa11y/Ferris/actions/workflows/sync-ferris-js.yml) workflow checks the published copy at https://ferrisa11y.github.io/ferris.js/ferris.js every hour and commits it when it changes (it can also be run on demand). Chrome extensions can't load content scripts from remote URLs, so the local `ferris.js` file is synced via automation rather than fetched dynamically by the extension at runtime.
 
 ## Licence
 Code: GNU GPLv3 (`LICENSE`). Fonts: see `licences/`.

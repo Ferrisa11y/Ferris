@@ -1,2 +1,29 @@
+<img src="logo.svg" width="96" alt="Ferris logo">
+
 # Ferris
-Ferris Chrome extension — privacy-first web accessibility with presets, fonts, overlays, reading ruler, sprint timer, and optional local AI. GPLv3.
+
+A Chrome extension that adds accessibility tools to websites. Early version (0.3.0).
+
+## Install the Chrome extension
+1. Download this repository (green **Code** button, then **Download ZIP**) and extract it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the folder containing `manifest.json`.
+
+## AI and privacy
+AI is used only for **Shorten text** and **Fix with AI**, in this order:
+
+1. Chrome's built-in AI (on your computer). Set it up in the extension's options.
+2. Ollama (on your computer). Run `ollama pull llama3.2`.
+3. Groq (cloud), only if you add a key and confirm each request. Page text is sent to Groq.
+
+Fix with AI sends HTML tag and class names, not page text. AI can change meaning, so check the original.
+Settings are saved in your browser (and Chrome sync for display settings). Your Groq key stays in local extension storage.
+
+## For website owners
+To build the same tools into your site, use [ferris.js](https://github.com/StuffzEZ/ferris.js).
+
+## Developing
+`ferris.js` here is a copy from the ferris.js repository. Make changes there, then copy the file across.
+
+## Licence
+Code: MIT (`LICENSE`). Fonts: see `licences/`.

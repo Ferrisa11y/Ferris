@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Ferris settings</title>
+<body style="font:16px/1.6 Verdana,sans-serif;max-width:36rem;margin:2rem auto;padding:0 1rem">
+<h1>Ferris settings</h1>
+<h2>1. Chrome AI (private, no limits)</h2><button id="get">Set up Chrome AI</button><p id="st" role="status"></p>
+<h2>2. Ollama (private, no limits)</h2><label>Model name <input id="ollama" placeholder="llama3.2"></label>
+<h2>3. Groq cloud (free with limits, text leaves your computer)</h2>
+<label><input type="checkbox" id="cloud"> Allow as a last resort. Ask me every time.</label><br>
+<label>API key <input type="password" id="key"></label>
+<p><button id="save">Save</button> <span id="ok" role="status"></span></p>
+<script src="options.js"></script>

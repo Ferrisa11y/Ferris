@@ -1,0 +1,44 @@
+# Every commit that lands on main gets its patch version bumped in
+# manifest.json, the bump is committed, tagged with the new version, and
+# published as a GitHub release. The workflow skips its own bump commits so
+# it cannot loop.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bump version, tag and release
+        run: |
+          set -e
+          # Skip our own version-bump commits so this can't loop
+          case "$(git log -1 --format=%s)" in
+            "chore: bump version to"*) echo "Version bump commit - skipping."; exit 0 ;;
+          esac
+          # Read the current version and bump the patch digit
+          CURRENT=$(grep -o '"version": *"[0-9]*\.[0-9]*\.[0-9]*"' manifest.json | grep -o '[0-9]*\.[0-9]*\.[0-9]*')
+          IFS=. read -r MAJOR MINOR PATCH <<< "$CURRENT"
+          NEW="${MAJOR}.${MINOR}.$((PATCH + 1))"
+          # Rewrite only the version line so the rest of the manifest is untouched
+          sed -i "s/\"version\": *\"[^\"]*\"/\"version\": \"$NEW\"/" manifest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41888573+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "chore: bump version to $NEW"
+          git tag "$NEW"
+          git push
+          git push origin "$NEW"
+          # Publish the release
+          printf 'To install, download the source code below and load as an unpacked chrome extension.\n\n**Full Changelog**: [https://github.com/Ferrisa11y/Ferris/commits/](https://github.com/Ferrisa11y/Ferris/commits/%s)\n' "$NEW" > notes.md
+          gh release create "$NEW" --title "$NEW" --notes-file notes.md --target main --verify
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

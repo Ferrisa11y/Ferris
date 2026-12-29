@@ -5,7 +5,8 @@ name: Sync ferris.js
 
 on:
   schedule:
-    - cron: "0 9 * * *"
+    # Check for a new ferris.js once an hour
+    - cron: "0 * * * *"
   workflow_dispatch: {}
 
 permissions:

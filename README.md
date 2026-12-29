@@ -26,4 +26,4 @@ To build the same tools into your site, use [ferris.js](https://github.com/Stuff
 `ferris.js` here is a copy from the ferris.js repository. Make changes there, then copy the file across.
 
 ## Licence
-Code: MIT (`LICENSE`). Fonts: see `licences/`.
+Code: GNU GPLv3 (`LICENSE`). Fonts: see `licences/`.
